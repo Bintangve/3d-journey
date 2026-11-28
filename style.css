@@ -1,0 +1,352 @@
+:root {
+  --charcoal: #264653;
+  --charcoal-soft: #36606f;
+  --verdigris: #2a9d8f;
+  --jasmine: #e9c46a;
+  --sandy: #f4a261;
+  --white: #ffffff;
+  --muted: #4a6670;
+  --line: rgba(38, 70, 83, 0.14);
+  --head: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  --body: "Literata", Georgia, serif;
+  --card-w: min(100vw - 2.5rem, 66rem);   /* lebar kartu = lebar preview 3D */
+  --text-w: min(100vw - 2.5rem, 46rem);   /* lebar kolom teks */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  /* gradasi halaman: verdigris, charcoal blue, lalu putih */
+  background: linear-gradient(180deg, #2a9d8f 0%, #264653 55%, #ffffff 100%);
+  background-color: #264653;
+  color: var(--charcoal);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
+body.lb-open { overflow: hidden; }
+
+.wrap {
+  width: min(100% - 2.5rem, 46rem);
+  margin-inline: auto;
+}
+
+/* Hero */
+.hero {
+  background: transparent;
+  color: var(--white);
+  padding: clamp(3.5rem, 10vw, 7rem) 0 clamp(3rem, 8vw, 5.5rem);
+  border-bottom: 0;
+}
+
+.hero-meta {
+  display: inline-block;
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--charcoal);
+  background: var(--white);
+  padding: 0.25rem 0.9rem;
+  border-radius: 999px;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 7vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--white);
+}
+
+.hero-sub {
+  margin-top: 1.5rem;
+  max-width: 34rem;
+  color: var(--white);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+/* Sections */
+main { padding-block: 3rem 2rem; }
+
+section {
+  background: var(--white);
+  border-radius: 12px;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--card-w);
+  padding: 2.25rem max(1.25rem, calc((var(--card-w) - var(--text-w)) / 2));
+  margin-block: 1.5rem;
+}
+
+h2 {
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 2.6rem;
+  height: 2.6rem;
+  padding-inline: 0.4rem;
+  border-radius: 8px;
+  background: var(--jasmine);
+  color: var(--charcoal);
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-family: var(--head);
+}
+
+p + p { margin-top: 1rem; }
+
+em { color: var(--muted); }
+
+/* Bagian AR: panel emas, momen storytelling utama */
+.highlight {
+  background: var(--white);
+  color: var(--charcoal);
+  border: 0;
+  border-radius: 12px;
+  padding: 2.75rem max(1.25rem, calc((var(--card-w) - var(--text-w)) / 2));
+  margin-block: 2rem;
+}
+
+.lead {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* Preview 3D */
+.viewer {
+  margin-top: 2rem;
+  overflow: hidden;
+  background: var(--charcoal);
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  /* masuk sedikit dari tepi kartu putih, sejajar dengan foto */
+  width: calc(var(--card-w) - 4rem);
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 #000;
+}
+
+#viewer3d {
+  position: relative;
+  width: 100%;
+  height: clamp(340px, 70vw, 640px);
+  background: radial-gradient(circle at 50% 40%, var(--charcoal-soft), var(--charcoal) 75%);
+}
+
+#viewer3d canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+
+.viewer-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  text-align: center;
+  font-family: var(--head);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+.viewer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1.1rem;
+  font-family: var(--head);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--white);
+  border-top: 3px solid #000;
+}
+
+/* Foto */
+.photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+  margin-top: 2.25rem;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--card-w) - 4rem);
+}
+
+.photo { position: relative; }
+
+.photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  background: var(--white);
+  border: 5px solid var(--white);
+  border-radius: 8px;
+  box-shadow: 6px 6px 0 var(--verdigris);
+  cursor: zoom-in;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.photo img:hover,
+.photo img:focus-visible {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--verdigris);
+  outline: none;
+}
+
+.photo img:focus-visible { outline: 3px solid var(--sandy); outline-offset: 3px; }
+
+/* ikon kecil sebagai petunjuk foto bisa diklik */
+.photo::after {
+  content: "\2922";
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--charcoal);
+  color: var(--jasmine);
+  font-size: 1.1rem;
+  pointer-events: none;
+}
+
+figcaption {
+  margin-top: 0.9rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+figcaption:empty { display: none; }
+
+/* Foto vertikal 9:16 */
+.photos.portrait {
+  grid-template-columns: repeat(2, minmax(0, 20rem));
+  justify-content: center;
+}
+
+.photos.portrait .photo img { aspect-ratio: 9 / 16; }
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 3.5rem 1rem 1.5rem;
+  background: rgba(38, 70, 83, 0.96);
+}
+
+.lightbox img {
+  max-width: min(92vw, 70rem);
+  max-height: 76vh;
+  object-fit: contain;
+  border: 5px solid var(--white);
+  border-radius: 8px;
+  background: var(--white);
+}
+
+.lb-caption {
+  max-width: 46rem;
+  text-align: center;
+  font-family: var(--head);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+.lb-count { color: var(--jasmine); font-weight: 700; margin-right: 0.5rem; }
+
+.lb-btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sandy);
+  color: var(--charcoal);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lb-btn:hover { background: var(--white); color: var(--charcoal); }
+.lb-btn:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
+
+.lb-close { top: 1rem; right: 1rem; }
+.lb-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+
+/* Footer */
+.site-footer {
+  padding-block: 2rem 3rem;
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--charcoal);
+  border-top: 6px solid var(--sandy);
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  .photos { grid-template-columns: 1fr; gap: 1.5rem; width: calc(var(--card-w) - 2.5rem); }
+  .viewer { width: calc(var(--card-w) - 2.5rem); }
+  .photos.portrait { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  h2 { gap: 0.7rem; }
+  .highlight { padding-block: 2rem; }
+  .lb-prev { left: 0.4rem; top: auto; bottom: 1rem; transform: none; }
+  .lb-next { right: 0.4rem; top: auto; bottom: 1rem; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .photo img { transition: none; }
+}
+
+/* Hover pada sub judul: font berganti-ganti */
+@keyframes fontShuffle {
+  0%   { font-family: "Pacifico", cursive; }
+  20%  { font-family: "Playfair Display", serif; font-style: italic; }
+  40%  { font-family: "Space Mono", monospace; font-style: normal; }
+  60%  { font-family: "Caveat", cursive; font-style: normal; }
+  80%  { font-family: "Righteous", sans-serif; font-style: normal; }
+  100% { font-family: "Bricolage Grotesque", "Segoe UI", sans-serif; font-style: normal; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  h2 { cursor: default; }
+  h2:hover { animation: fontShuffle 1.5s step-end infinite; }
+}
